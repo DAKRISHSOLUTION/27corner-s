@@ -1,0 +1,38 @@
+{
+  "name": "corners27",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "dev": "tsx server/index.ts",
+    "build": "tsc --noEmit && vite build && node scripts/generate-seo-paths.mjs && tsc -p tsconfig.server.json",
+    "start": "node dist-server/server/index.js",
+    "db:generate": "auth generate --config ./server/auth.ts --output ./drizzle/schema.ts --adapter drizzle --dialect mysql --yes && node ./scripts/normalize-auth-schema.mjs",
+    "db:migrate": "drizzle-kit migrate",
+    "db:check": "auth check schema --config ./server/auth.ts"
+  },
+  "dependencies": {
+    "@better-auth/drizzle-adapter": "1.7.18",
+    "better-auth": "1.7.18",
+    "drizzle-orm": "0.45.4",
+    "express": "5.3.0",
+    "lucide-react": "^0.468.0",
+    "mysql2": "3.24.6",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "react-router-dom": "^7.0.2"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6",
+    "@types/node": "22.20.5",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "auth": "1.7.18",
+    "drizzle-kit": "0.31.11",
+    "tsx": "4.23.15",
+    "typescript": "^5.9.3",
+    "vite": "^7.0.0"
+  }
+}

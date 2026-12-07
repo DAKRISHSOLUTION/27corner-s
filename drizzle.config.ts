@@ -1,0 +1,18 @@
+import { defineConfig } from 'drizzle-kit';
+
+try {
+  process.loadEnvFile();
+} catch {
+  // No .env file present; DATABASE_URL must come from the environment.
+}
+
+export default defineConfig({
+  schema: './drizzle/schema.ts',
+  out: './drizzle/migrations',
+  dialect: 'mysql',
+  dbCredentials: {
+    url: process.env.DATABASE_URL ?? '',
+  },
+  strict: true,
+  verbose: true,
+});
